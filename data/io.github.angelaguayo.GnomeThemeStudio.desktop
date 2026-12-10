@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=GNOME Theme Studio
+GenericName=Personalizador de Temas GNOME
+Comment=Suite nativa GTK4 y Libadwaita para personalizar temas, geometría, iconos, fuentes, wallpapers y terminales
+Exec=gnome-theme-studio
+Icon=io.github.angelaguayo.GnomeThemeStudio
+Terminal=false
+Type=Application
+Categories=GTK;GNOME;Settings;DesktopSettings;
+Keywords=theme;gtk;adwaita;icons;fonts;wallpaper;customization;gnome;
+StartupNotify=true
+StartupWMClass=io.github.angelaguayo.GnomeThemeStudio

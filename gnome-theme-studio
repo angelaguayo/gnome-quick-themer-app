@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""GNOME Theme Studio launcher."""
+
+import os
+import sys
+
+ROOT_DIR = os.path.dirname(os.path.realpath(__file__))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
+from studio.app import ThemeStudioApp
+
+
+def main() -> int:
+    app = ThemeStudioApp()
+    return app.run(sys.argv)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

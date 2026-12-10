@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.angelaguayo.GnomeThemeStudio</id>
+  <name>GNOME Theme Studio</name>
+  <summary>Suite nativa de personalización integral para GNOME</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>
+      GNOME Theme Studio es una aplicación nativa GTK4 y Libadwaita diseñada como una navaja suiza
+      para personalizar GNOME: presets con vista previa en vivo, editor completo de paletas,
+      extracción de colores desde wallpapers, ajuste de radios y bordes, gestión de iconos,
+      cursores y fuentes, sincronización con Firefox/Flatpak/terminales y diagnóstico del sistema.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.angelaguayo.GnomeThemeStudio.desktop</launchable>
+</component>
