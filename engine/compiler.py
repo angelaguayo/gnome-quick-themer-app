@@ -285,18 +285,29 @@ def compile_theme(config: dict, target_dir: str = None) -> dict:
         generate_index_theme(theme_name, os.path.join(workspace_dir, "index.theme"))
         logs.append("Generated FreeDesktop index.theme metadata.")
 
-        # 6.5. Generate matching wallpaper
-        try:
-            from . import wallpaper_generator
-        except (ImportError, ValueError):
-            import wallpaper_generator
-        wp_style = config.get("wallpaper_style", "abstract_waves")
-        wp_filename = f"{theme_name}-wallpaper.svg"
-        wp_path = os.path.join(workspace_dir, wp_filename)
-        wallpaper_svg = wallpaper_generator.generate_svg_wallpaper(config, style=wp_style)
-        with open(wp_path, "w", encoding="utf-8") as f:
-            f.write(wallpaper_svg)
-        logs.append(f"Generated matching 4K vector wallpaper ({wp_style}): {wp_filename}")
+        # 6.5. Use predefined wallpaper if set and valid, otherwise generate matching 4K SVG
+        custom_wp_raw = str(config.get("wallpaper_path") or "").strip()
+        custom_wp = os.path.expanduser(custom_wp_raw) if custom_wp_raw else ""
+        if custom_wp and os.path.isfile(custom_wp):
+            ext = os.path.splitext(custom_wp)[1] or ".png"
+            wp_filename = f"{theme_name}-wallpaper{ext}"
+            wp_path = os.path.join(workspace_dir, wp_filename)
+            shutil.copy2(custom_wp, wp_path)
+            logs.append(f"Using predefined preset wallpaper: {custom_wp} -> {wp_filename}")
+        else:
+            if custom_wp_raw:
+                logs.append(f"Warning: Predefined wallpaper not found ({custom_wp_raw}); falling back to SVG generator.")
+            try:
+                from . import wallpaper_generator
+            except (ImportError, ValueError):
+                import wallpaper_generator
+            wp_style = config.get("wallpaper_style", "abstract_waves")
+            wp_filename = f"{theme_name}-wallpaper.svg"
+            wp_path = os.path.join(workspace_dir, wp_filename)
+            wallpaper_svg = wallpaper_generator.generate_svg_wallpaper(config, style=wp_style)
+            with open(wp_path, "w", encoding="utf-8") as f:
+                f.write(wallpaper_svg)
+            logs.append(f"Generated matching 4K vector wallpaper ({wp_style}): {wp_filename}")
 
         # 7. Remove raw SCSS files from the final package
         shutil.rmtree(os.path.join(workspace_dir, "scss"), ignore_errors=True)

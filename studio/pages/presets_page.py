@@ -121,11 +121,16 @@ class PresetsPage(Gtk.Box):
     def _build_preset_row(self, name: str, cfg: dict, is_custom: bool) -> Adw.ActionRow:
         scheme_label = "Claro" if cfg.get("color_scheme") == "light" else "Oscuro"
         badge = f"{scheme_label} • Personalizado" if is_custom else scheme_label
-        wp_style = cfg.get("wallpaper_style", "abstract_waves")
+        wp_path = str(cfg.get("wallpaper_path") or "").strip()
+        if wp_path:
+            wp_label = f"{os.path.basename(wp_path)} (Predefinido)"
+        else:
+            wp_style = cfg.get("wallpaper_style", "abstract_waves")
+            wp_label = f"{wp_style} (SVG)"
 
         row = Adw.ActionRow(
             title=name,
-            subtitle=f"{badge} • Wallpaper: {wp_style}",
+            subtitle=f"{badge} • Wallpaper: {wp_label}",
         )
         row.set_activatable(True)
         row.connect("activated", lambda _r: self.on_select_preset(name, cfg))

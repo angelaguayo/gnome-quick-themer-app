@@ -27,7 +27,8 @@
     "window_controls_style": "monochrome",
     "window_controls_size": 14,
     "button_layout": "right",
-    "wallpaper_style": "aurora"
+    "wallpaper_style": "aurora",
+    "wallpaper_path": ""
   },
   "Adwaita Light (GNOME Default)": {
     "theme_name": "Adwaita-Light",
@@ -57,7 +58,8 @@
     "window_controls_style": "monochrome",
     "window_controls_size": 14,
     "button_layout": "right",
-    "wallpaper_style": "geometric"
+    "wallpaper_style": "geometric",
+    "wallpaper_path": ""
   },
   "Everforest Dark": {
     "theme_name": "Everforest-Dark",
@@ -87,7 +89,8 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "right",
-    "wallpaper_style": "abstract_waves"
+    "wallpaper_style": "abstract_waves",
+    "wallpaper_path": ""
   },
   "Everforest Light": {
     "theme_name": "Everforest-Light",
@@ -117,7 +120,8 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "right",
-    "wallpaper_style": "abstract_waves"
+    "wallpaper_style": "abstract_waves",
+    "wallpaper_path": ""
   },
   "Tokyo Night": {
     "theme_name": "Tokyo-Night",
@@ -147,7 +151,8 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "right",
-    "wallpaper_style": "aurora"
+    "wallpaper_style": "aurora",
+    "wallpaper_path": ""
   },
   "Tokyo Night Day": {
     "theme_name": "Tokyo-Night-Day",
@@ -177,7 +182,8 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "right",
-    "wallpaper_style": "aurora"
+    "wallpaper_style": "aurora",
+    "wallpaper_path": ""
   },
   "Catppuccin Mocha": {
     "theme_name": "Catppuccin-Mocha",
@@ -207,7 +213,8 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "left",
-    "wallpaper_style": "aurora"
+    "wallpaper_style": "aurora",
+    "wallpaper_path": ""
   },
   "Catppuccin Latte": {
     "theme_name": "Catppuccin-Latte",
@@ -237,7 +244,8 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "left",
-    "wallpaper_style": "abstract_waves"
+    "wallpaper_style": "abstract_waves",
+    "wallpaper_path": ""
   },
   "Nord Dark": {
     "theme_name": "Nord-Dark",
@@ -267,7 +275,8 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "right",
-    "wallpaper_style": "geometric"
+    "wallpaper_style": "geometric",
+    "wallpaper_path": ""
   },
   "Nord Snow Storm": {
     "theme_name": "Nord-Snow",
@@ -297,7 +306,8 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "right",
-    "wallpaper_style": "geometric"
+    "wallpaper_style": "geometric",
+    "wallpaper_path": ""
   },
   "Solarized Dark": {
     "theme_name": "Solarized-Dark",
@@ -327,7 +337,8 @@
     "window_controls_style": "accent",
     "window_controls_size": 14,
     "button_layout": "right",
-    "wallpaper_style": "abstract_waves"
+    "wallpaper_style": "abstract_waves",
+    "wallpaper_path": ""
   },
   "Solarized Light": {
     "theme_name": "Solarized-Light",
@@ -357,7 +368,8 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "right",
-    "wallpaper_style": "abstract_waves"
+    "wallpaper_style": "abstract_waves",
+    "wallpaper_path": ""
   },
   "Gruvbox Dark": {
     "theme_name": "Gruvbox-Dark",
@@ -387,7 +399,8 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "right",
-    "wallpaper_style": "geometric"
+    "wallpaper_style": "geometric",
+    "wallpaper_path": ""
   },
   "Gruvbox Light": {
     "theme_name": "Gruvbox-Light",
@@ -417,7 +430,8 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "right",
-    "wallpaper_style": "geometric"
+    "wallpaper_style": "geometric",
+    "wallpaper_path": ""
   },
   "Dracula": {
     "theme_name": "Dracula",
@@ -447,9 +461,10 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "left",
-    "wallpaper_style": "aurora"
+    "wallpaper_style": "aurora",
+    "wallpaper_path": ""
   },
-  "Ros\u00e9 Pine": {
+  "Rosé Pine": {
     "theme_name": "Rose-Pine",
     "color_scheme": "dark",
     "accent_color": "#ebbcba",
@@ -477,9 +492,10 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "left",
-    "wallpaper_style": "aurora"
+    "wallpaper_style": "aurora",
+    "wallpaper_path": ""
   },
-  "Ros\u00e9 Pine Dawn": {
+  "Rosé Pine Dawn": {
     "theme_name": "Rose-Pine-Dawn",
     "color_scheme": "light",
     "accent_color": "#d7827e",
@@ -507,7 +523,8 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "left",
-    "wallpaper_style": "abstract_waves"
+    "wallpaper_style": "abstract_waves",
+    "wallpaper_path": ""
   },
   "Cyberpunk 2077": {
     "theme_name": "Cyberpunk-2077",
@@ -537,7 +554,8 @@
     "window_controls_style": "accent",
     "window_controls_size": 16,
     "button_layout": "right",
-    "wallpaper_style": "geometric"
+    "wallpaper_style": "geometric",
+    "wallpaper_path": ""
   },
   "One Dark Pro": {
     "theme_name": "One-Dark-Pro",
@@ -567,7 +585,8 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "right",
-    "wallpaper_style": "abstract_waves"
+    "wallpaper_style": "abstract_waves",
+    "wallpaper_path": ""
   },
   "One Light": {
     "theme_name": "One-Light",
@@ -597,7 +616,8 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "right",
-    "wallpaper_style": "abstract_waves"
+    "wallpaper_style": "abstract_waves",
+    "wallpaper_path": ""
   },
   "Kanagawa Wave": {
     "theme_name": "Kanagawa-Wave",
@@ -627,7 +647,8 @@
     "window_controls_style": "monochrome",
     "window_controls_size": 14,
     "button_layout": "right",
-    "wallpaper_style": "abstract_waves"
+    "wallpaper_style": "abstract_waves",
+    "wallpaper_path": ""
   },
   "Monokai Pro": {
     "theme_name": "Monokai-Pro",
@@ -657,7 +678,8 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "left",
-    "wallpaper_style": "aurora"
+    "wallpaper_style": "aurora",
+    "wallpaper_path": ""
   },
   "Everforest Dark 2": {
     "theme_name": "Everforest-Dark",
@@ -687,7 +709,8 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "left",
-    "wallpaper_style": "aurora"
+    "wallpaper_style": "aurora",
+    "wallpaper_path": ""
   },
   "Tokyo Night 2": {
     "theme_name": "Tokyo-Night",
@@ -717,7 +740,8 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "left",
-    "wallpaper_style": "aurora"
+    "wallpaper_style": "aurora",
+    "wallpaper_path": ""
   },
   "Kanagawa Wave 2": {
     "theme_name": "Kanagawa-Wave",
@@ -747,7 +771,8 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "left",
-    "wallpaper_style": "aurora"
+    "wallpaper_style": "aurora",
+    "wallpaper_path": ""
   },
   "Catppuccin Mocha 2": {
     "theme_name": "Catppuccin-Mocha",
@@ -777,7 +802,8 @@
     "window_controls_style": "traffic-hover",
     "window_controls_size": 14,
     "button_layout": "left",
-    "wallpaper_style": "aurora"
+    "wallpaper_style": "aurora",
+    "wallpaper_path": ""
   },
   "Nothing OS": {
     "theme_name": "Nothing-OS",
@@ -807,7 +833,8 @@
     "window_controls_style": "monochrome",
     "window_controls_size": 14,
     "button_layout": "right",
-    "wallpaper_style": "geometric"
+    "wallpaper_style": "geometric",
+    "wallpaper_path": ""
   },
   "Nothing Light": {
     "theme_name": "Nothing-Light",
@@ -837,6 +864,7 @@
     "window_controls_style": "monochrome",
     "window_controls_size": 14,
     "button_layout": "right",
-    "wallpaper_style": "geometric"
+    "wallpaper_style": "geometric",
+    "wallpaper_path": ""
   }
 }

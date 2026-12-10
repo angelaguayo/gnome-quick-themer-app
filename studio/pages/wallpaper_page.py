@@ -30,6 +30,31 @@ class WallpaperPage(Adw.PreferencesPage):
         self.on_toast = on_toast
         self._syncing = False
 
+        # Group 0: Predefined Preset Wallpaper (optional, overrides SVG generation)
+        preset_wp_group = Adw.PreferencesGroup(
+            title="Wallpaper Predefinido del Preset",
+            description="Si defines una imagen aquí, se usará al aplicar el preset. Si está vacío, se generará el SVG 4K automáticamente.",
+        )
+
+        self.preset_wp_row = Adw.ActionRow(
+            title="Imagen Predefinida",
+            subtitle="No definido — se generará SVG 4K automáticamente",
+        )
+        self.clear_preset_wp_btn = Gtk.Button(icon_name="edit-clear-symbolic")
+        self.clear_preset_wp_btn.set_valign(Gtk.Align.CENTER)
+        self.clear_preset_wp_btn.add_css_class("flat")
+        self.clear_preset_wp_btn.set_tooltip_text("Quitar wallpaper predefinido (usar generador SVG)")
+        self.clear_preset_wp_btn.connect("clicked", self._on_clear_preset_wp)
+        self.preset_wp_row.add_suffix(self.clear_preset_wp_btn)
+
+        pick_preset_wp_btn = Gtk.Button(label="Elegir…")
+        pick_preset_wp_btn.set_valign(Gtk.Align.CENTER)
+        pick_preset_wp_btn.connect("clicked", self._on_pick_wp, "preset")
+        self.preset_wp_row.add_suffix(pick_preset_wp_btn)
+
+        preset_wp_group.add(self.preset_wp_row)
+        self.add(preset_wp_group)
+
         # Group 1: Algorithmic 4K SVG Generator
         gen_group = Adw.PreferencesGroup(
             title="Generador Vectorial 4K",
@@ -96,6 +121,14 @@ class WallpaperPage(Adw.PreferencesPage):
         self._syncing = True
         try:
             cfg = self.get_config()
+            wp_path = str(cfg.get("wallpaper_path") or "").strip()
+            if wp_path:
+                self.preset_wp_row.set_subtitle(wp_path)
+                self.clear_preset_wp_btn.set_sensitive(True)
+            else:
+                self.preset_wp_row.set_subtitle("No definido — se generará SVG 4K automáticamente")
+                self.clear_preset_wp_btn.set_sensitive(False)
+
             style = cfg.get("wallpaper_style", "abstract_waves")
             for idx, (k, _) in enumerate(WALLPAPER_STYLES):
                 if k == style:
@@ -103,6 +136,11 @@ class WallpaperPage(Adw.PreferencesPage):
                     break
         finally:
             self._syncing = False
+
+    def _on_clear_preset_wp(self, _btn):
+        self.update_config({"wallpaper_path": ""})
+        self.sync_from_config()
+        self.on_toast("Wallpaper predefinido quitado; se usará el generador SVG 4K.")
 
     def _on_style_changed(self, row, _pspec):
         if not self._syncing:
@@ -139,6 +177,11 @@ class WallpaperPage(Adw.PreferencesPage):
         try:
             gfile = dialog.open_finish(result)
             path = gfile.get_path()
+            if target == "preset":
+                self.update_config({"wallpaper_path": path})
+                self.sync_from_config()
+                self.on_toast("Wallpaper predefinido guardado en la configuración del preset.")
+                return
             if target == "light":
                 system_settings.set_wallpaper_uris(light_uri=path)
             elif target == "dark":

@@ -322,19 +322,29 @@ def install_and_apply_theme(
             if ff_count > 0:
                 logs.append(f"Sincronizados estilos e integración en {ff_count} perfil(es) de Mozilla Firefox.")
 
-        # 3. Apply Matching Wallpaper if requested
+        # 3. Apply Predefined or Matching Generated Wallpaper if requested
         if apply_wallpaper:
-            wp_filename = f"{theme_name}-wallpaper.svg"
-            src_wp = os.path.join(compiled_dir, wp_filename)
+            custom_wp_raw = str(config.get("wallpaper_path") or "").strip()
+            custom_wp = os.path.expanduser(custom_wp_raw) if custom_wp_raw else ""
+            if custom_wp and os.path.isfile(custom_wp):
+                ext = os.path.splitext(custom_wp)[1] or ".png"
+                wp_filename = f"{theme_name}-wallpaper{ext}"
+                src_wp = os.path.join(compiled_dir, wp_filename)
+                if not os.path.exists(src_wp):
+                    src_wp = custom_wp
+            else:
+                wp_filename = f"{theme_name}-wallpaper.svg"
+                src_wp = os.path.join(compiled_dir, wp_filename)
+
             if os.path.exists(src_wp):
                 os.makedirs(BACKGROUNDS_DIR, exist_ok=True)
                 dst_wp = os.path.join(BACKGROUNDS_DIR, wp_filename)
-                shutil.copy(src_wp, dst_wp)
+                shutil.copy2(src_wp, dst_wp)
                 file_uri = f"file://{dst_wp}"
                 run_cmd(["gsettings", "set", "org.gnome.desktop.background", "picture-uri", file_uri])
                 run_cmd(["gsettings", "set", "org.gnome.desktop.background", "picture-uri-dark", file_uri])
                 run_cmd(["gsettings", "set", "org.gnome.desktop.background", "picture-options", "zoom"])
-                logs.append(f"Applied matching desktop wallpaper ({wp_filename}) via gsettings.")
+                logs.append(f"Applied desktop wallpaper ({wp_filename}) via gsettings.")
 
         # 4. Window Controls Layout (macOS left vs GNOME right vs compact)
         button_layout = config.get("button_layout", "right")
